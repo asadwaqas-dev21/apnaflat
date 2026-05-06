@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1020101329856",
+    "project_id": "rentmanager-12c3e",
+    "storage_bucket": "rentmanager-12c3e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1020101329856:android:d37ee44e28a280c492fe25",
+        "android_client_info": {
+          "package_name": "com.example.rent_manager_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBW5fSXAjDuY8NAtvPbIHUyA8cwzc0BCK8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
