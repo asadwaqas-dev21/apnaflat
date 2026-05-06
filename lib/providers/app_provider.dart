@@ -197,13 +197,24 @@ class AppProvider extends ChangeNotifier {
     final sharePerPerson = totalBills / _allUsers.length;
 
     // 2. Calculate individual standings
+    final totalSettlements = _approvedExpenses
+        .where((e) => e.isSettlement)
+        .fold(0.0, (sum, e) => sum + e.amount);
+
     for (var user in _allUsers) {
       // Amount they paid (Bills + Settlements)
       final totalPaid = _approvedExpenses
           .where((e) => e.paidByUserId == user.id)
           .fold(0.0, (sum, e) => sum + e.amount);
 
-      _balances[user.id] = totalPaid - sharePerPerson;
+      double balance = totalPaid - sharePerPerson;
+
+      // If user is admin, they also "receive" all settlements
+      if (user.isAdmin) {
+        balance -= totalSettlements;
+      }
+
+      _balances[user.id] = balance;
     }
 
     return _balances[userId] ?? 0.0;
